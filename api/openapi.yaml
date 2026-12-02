@@ -1,0 +1,1990 @@
+openapi: 3.0.1
+info:
+  contact: {}
+  description: REST API бэкенда для FlorenBot
+  title: FlorenBot REST API
+  version: "1.0"
+servers:
+- url: //localhost:8080/
+paths:
+  /api/v1/clans:
+    get:
+      description: Возвращает список всех зарегистрированных кланов
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: OK
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Internal Server Error
+      summary: Список всех кланов
+      tags:
+      - clans
+    post:
+      description: Создаёт новый клан при достаточном балансе пользователя (стоимость
+        1000)
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/backend_routes_handlers.clanRequest"
+        description: Данные для создания клана
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Created
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Bad Request
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Unauthorized
+        "402":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Payment Required
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Conflict
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Internal Server Error
+      summary: Создание клана
+      tags:
+      - clans
+      x-codegen-request-body-name: request
+  /api/v1/clans/join:
+    post:
+      description: Добавляет пользователя в клан по коду приглашения (только вне групповых
+        чатов)
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/backend_routes_handlers.clanRequest"
+        description: Данные для вступления в клан
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Bad Request
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Not Found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Conflict
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Internal Server Error
+      summary: Вступление в клан по инвайт-коду
+      tags:
+      - clans
+      x-codegen-request-body-name: request
+  /api/v1/clans/leave:
+    post:
+      description: Позволяет участнику (кроме владельца) выйти из текущего клана
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/backend_routes_handlers.clanRequest"
+        description: ID пользователя
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Bad Request
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Not Found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Conflict
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Internal Server Error
+      summary: Выход из клана
+      tags:
+      - clans
+      x-codegen-request-body-name: request
+  /api/v1/clans/me:
+    delete:
+      description: "Удаляет клан, если пользователь является его владельцем"
+      parameters:
+      - description: ID пользователя
+        in: query
+        name: user_id
+        required: true
+        schema:
+          type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Bad Request
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Not Found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Internal Server Error
+      summary: Удаление своего клана
+      tags:
+      - clans
+    get:
+      description: "Возвращает информацию о клане, в котором состоит пользователь"
+      parameters:
+      - description: ID пользователя
+        in: query
+        name: user_id
+        required: true
+        schema:
+          type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Bad Request
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Not Found
+      summary: Текущий клан пользователя
+      tags:
+      - clans
+  /api/v1/clans/me/ban:
+    post:
+      description: Блокирует целевого участника в клане с указанием причины (доступно
+        admin и owner)
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/backend_routes_handlers.clanRequest"
+        description: Параметры блокировки участника
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Bad Request
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Not Found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Internal Server Error
+      summary: Блокировка участника в клане
+      tags:
+      - clans
+      x-codegen-request-body-name: request
+  /api/v1/clans/me/invite-code:
+    delete:
+      description: Удаляет действующий инвайт-код клана (доступно admin и owner)
+      parameters:
+      - description: ID пользователя
+        in: query
+        name: user_id
+        required: true
+        schema:
+          type: integer
+      - description: Тип чата
+        in: query
+        name: chat_type
+        schema:
+          type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Bad Request
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Not Found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Internal Server Error
+      summary: Удаление инвайт-кода клана
+      tags:
+      - clans
+    get:
+      description: Возвращает текущий инвайт-код клана (доступно admin и owner)
+      parameters:
+      - description: ID пользователя
+        in: query
+        name: user_id
+        required: true
+        schema:
+          type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Bad Request
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Not Found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Internal Server Error
+      summary: Получение инвайт-кода клана
+      tags:
+      - clans
+    post:
+      description: Генерирует и сохраняет новый инвайт-код для клана (доступно admin
+        и owner)
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/backend_routes_handlers.clanRequest"
+        description: Данные пользователя и тип чата
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Created
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Bad Request
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Not Found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Internal Server Error
+      summary: Создание инвайт-кода клана
+      tags:
+      - clans
+      x-codegen-request-body-name: request
+  /api/v1/clans/me/invite-code/expire:
+    delete:
+      description: Удаляет активный таймер истечения инвайт-кода клана из Redis
+      parameters:
+      - description: ID пользователя
+        in: query
+        name: user_id
+        required: true
+        schema:
+          type: integer
+      - description: Тип чата
+        in: query
+        name: chat_type
+        schema:
+          type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Bad Request
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Not Found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Internal Server Error
+        "503":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Service Unavailable
+      summary: Удаление срока действия инвайт-кода
+      tags:
+      - clans
+    post:
+      description: Задаёт время жизни инвайт-кода клана и сохраняет таймер в Redis
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/backend_routes_handlers.clanRequest"
+        description: "Данные пользователя, тип чата и длительность"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Bad Request
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Not Found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Internal Server Error
+        "503":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Service Unavailable
+      summary: Установка срока действия инвайт-кода
+      tags:
+      - clans
+      x-codegen-request-body-name: request
+  /api/v1/clans/me/invite-code/revoke:
+    post:
+      description: Отзывает текущий инвайт-код и выпускает новый (доступно admin и
+        owner)
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/backend_routes_handlers.clanRequest"
+        description: Данные пользователя и тип чата
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Bad Request
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Not Found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Internal Server Error
+      summary: Перевыпуск инвайт-кода клана
+      tags:
+      - clans
+      x-codegen-request-body-name: request
+  /api/v1/clans/me/kick:
+    post:
+      description: Исключает целевого участника из клана по причине (доступно admin
+        и owner)
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/backend_routes_handlers.clanRequest"
+        description: Параметры исключения участника
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Bad Request
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Not Found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Internal Server Error
+      summary: Исключение участника из клана
+      tags:
+      - clans
+      x-codegen-request-body-name: request
+  /api/v1/clans/me/members:
+    get:
+      description: Возвращает список участников клана текущего пользователя с фильтрацией
+        active или noactive
+      parameters:
+      - description: ID пользователя
+        in: query
+        name: user_id
+        required: true
+        schema:
+          type: integer
+      - description: Фильтр участников (active или noactive)
+        in: query
+        name: filter
+        schema:
+          default: active
+          type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Bad Request
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Not Found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Internal Server Error
+      summary: Участники клана
+      tags:
+      - clans
+  /api/v1/clans/me/role:
+    get:
+      description: Возвращает текущую роль пользователя в его клане
+      parameters:
+      - description: ID пользователя
+        in: query
+        name: user_id
+        required: true
+        schema:
+          type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Bad Request
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Not Found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.clanAPIResponse"
+          description: Internal Server Error
+      summary: Роль пользователя в клане
+      tags:
+      - clans
+  /api/v1/moders/delete-check:
+    get:
+      description: "Проверяет корректность user_id и chat_id, а также наличие поль\
+        зователя и чата в БД"
+      parameters:
+      - description: ID пользователя
+        in: query
+        name: user_id
+        required: true
+        schema:
+          type: integer
+      - description: ID чата
+        in: query
+        name: chat_id
+        required: true
+        schema:
+          type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.moderAPIResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.moderAPIResponse"
+          description: Bad Request
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.moderAPIResponse"
+          description: Not Found
+      summary: Проверка прав и данных для удаления сообщения
+      tags:
+      - moders
+  /api/v1/moders/mute/prepare:
+    post:
+      description: Вычисляет timestamp окончания мута (until_date) и отображаемое
+        имя пользователя
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/backend_routes_handlers.prepareMuteRequest"
+        description: Параметры мута
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.moderAPIResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.moderAPIResponse"
+          description: Bad Request
+      summary: Подготовка параметров мута
+      tags:
+      - moders
+      x-codegen-request-body-name: request
+  /api/v1/moders/resolve-target:
+    post:
+      description: Разрешает ID пользователя по reply_user_id или username_arg и возвращает
+        данные профиля из БД
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/backend_routes_handlers.resolveTargetRequest"
+        description: Параметры поиска пользователя
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.moderAPIResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.moderAPIResponse"
+          description: Bad Request
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.moderAPIResponse"
+          description: Not Found
+      summary: Определение целевого пользователя для модерации
+      tags:
+      - moders
+      x-codegen-request-body-name: request
+  /api/v1/promos:
+    get:
+      description: "Возвращает промокоды, созданные указанным пользователем"
+      parameters:
+      - description: ID пользователя
+        in: query
+        name: user_id
+        required: true
+        schema:
+          type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+          description: Bad Request
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+          description: Internal Server Error
+      summary: Список промокодов пользователя
+      tags:
+      - promos
+    post:
+      description: Создаёт новый промокод при достаточном балансе пользователя (минимум
+        2000)
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/backend_routes_handlers.promoRequest"
+        description: Данные для создания промокода
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+          description: Created
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+          description: Bad Request
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+          description: Unauthorized
+        "402":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+          description: Payment Required
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+          description: Conflict
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+          description: Internal Server Error
+      summary: Создание промокода
+      tags:
+      - promos
+      x-codegen-request-body-name: request
+  /api/v1/promos/activate:
+    post:
+      description: Активирует промокод для пользователя и начисляет бонус на баланс
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/backend_routes_handlers.promoRequest"
+        description: Данные для активации промокода
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+          description: Bad Request
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+          description: Not Found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+          description: Conflict
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+          description: Internal Server Error
+      summary: Активация промокода
+      tags:
+      - promos
+      x-codegen-request-body-name: request
+  /api/v1/promos/stats:
+    get:
+      description: Возвращает статистику активаций и дат создания/обновления промокодов
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/_api_v1_promos_stats_get_200_response"
+          description: OK
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+          description: Internal Server Error
+      summary: Статистика по промокодам
+      tags:
+      - promos
+  /api/v1/promos/{code}:
+    delete:
+      description: Удаляет промокод по коду (доступно владельцу промокода или создателю
+        чата)
+      parameters:
+      - description: Код промокода
+        in: path
+        name: code
+        required: true
+        schema:
+          type: string
+      - description: ID пользователя
+        in: query
+        name: user_id
+        required: true
+        schema:
+          type: integer
+      - description: ID чата
+        in: query
+        name: chat_id
+        schema:
+          type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+          description: Bad Request
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+          description: Unauthorized
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+          description: Not Found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+          description: Internal Server Error
+      summary: Удаление промокода
+      tags:
+      - promos
+    patch:
+      description: Обновляет параметры промокода его владельцем
+      parameters:
+      - description: Код промокода
+        in: path
+        name: code
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/backend_routes_handlers.promoRequest"
+        description: Новые параметры промокода
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+          description: Bad Request
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+          description: Not Found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+          description: Internal Server Error
+      summary: Редактирование промокода
+      tags:
+      - promos
+      x-codegen-request-body-name: request
+  /api/v1/promos/{code}/expire:
+    delete:
+      description: Снимает ограничение по времени с промокода и удаляет таймер из
+        Redis
+      parameters:
+      - description: Код промокода
+        in: path
+        name: code
+        required: true
+        schema:
+          type: string
+      - description: ID пользователя
+        in: query
+        name: user_id
+        required: true
+        schema:
+          type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+          description: Bad Request
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+          description: Unauthorized
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+          description: Not Found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+          description: Conflict
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+          description: Internal Server Error
+        "503":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+          description: Service Unavailable
+      summary: Удаление срока действия промокода
+      tags:
+      - promos
+    post:
+      description: Задаёт время истечения промокода и сохраняет таймер в Redis
+      parameters:
+      - description: Код промокода
+        in: path
+        name: code
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/backend_routes_handlers.promoRequest"
+        description: Длительность действия промокода
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+          description: Bad Request
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+          description: Not Found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+          description: Conflict
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+          description: Internal Server Error
+      summary: Установка срока действия промокода
+      tags:
+      - promos
+      x-codegen-request-body-name: request
+  /api/v1/standard/balance:
+    get:
+      description: Возвращает текущий баланс пользователя напрямую из БД
+      parameters:
+      - description: ID пользователя
+        in: query
+        name: user_id
+        required: true
+        schema:
+          type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.standardAPIResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.standardAPIResponse"
+          description: Bad Request
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.standardAPIResponse"
+          description: Not Found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.standardAPIResponse"
+          description: Internal Server Error
+      summary: Баланс пользователя
+      tags:
+      - standard
+  /api/v1/standard/bonus:
+    post:
+      description: Начисляет ежедневный бонус пользователю или возвращает оставшееся
+        время ожидания
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/backend_routes_handlers.bonusRequest"
+        description: Данные пользователя
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.standardAPIResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.standardAPIResponse"
+          description: Bad Request
+      summary: Ежедневный бонус
+      tags:
+      - standard
+      x-codegen-request-body-name: request
+  /api/v1/standard/help-context:
+    get:
+      description: Возвращает роль пользователя и флаги прав для формирования меню
+        команд
+      parameters:
+      - description: ID пользователя
+        in: query
+        name: user_id
+        required: true
+        schema:
+          type: integer
+      - description: ID чата
+        in: query
+        name: chat_id
+        required: true
+        schema:
+          type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.standardAPIResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.standardAPIResponse"
+          description: Bad Request
+      summary: Контекст ролей для /help
+      tags:
+      - standard
+  /api/v1/standard/profile:
+    get:
+      description: Возвращает подробный профиль пользователя и данные чата из БД
+      parameters:
+      - description: ID пользователя
+        in: query
+        name: user_id
+        required: true
+        schema:
+          type: integer
+      - description: ID чата
+        in: query
+        name: chat_id
+        schema:
+          type: integer
+      - description: Тип чата
+        in: query
+        name: chat_type
+        schema:
+          type: string
+      - description: Username пользователя
+        in: query
+        name: username
+        schema:
+          type: string
+      - description: Имя пользователя
+        in: query
+        name: first_name
+        schema:
+          type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.standardAPIResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.standardAPIResponse"
+          description: Bad Request
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.standardAPIResponse"
+          description: Not Found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.standardAPIResponse"
+          description: Internal Server Error
+      summary: Профиль пользователя
+      tags:
+      - standard
+  /api/v1/standard/profile/init:
+    post:
+      description: Создаёт или возвращает профиль пользователя при старте в личных
+        сообщениях
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/backend_routes_handlers.profileInitRequest"
+        description: Данные пользователя
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.standardAPIResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.standardAPIResponse"
+          description: Bad Request
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.standardAPIResponse"
+          description: Unauthorized
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.standardAPIResponse"
+          description: Internal Server Error
+      summary: Инициализация профиля в ЛС
+      tags:
+      - standard
+      x-codegen-request-body-name: request
+  /api/v1/standard/start/group:
+    post:
+      description: Инициализирует чат и роли при вызове /start в группе или супергруппе
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/backend_routes_handlers.startGroupRequest"
+        description: Данные пользователя и чата
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.standardAPIResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.standardAPIResponse"
+          description: Bad Request
+      summary: Регистрация группового чата
+      tags:
+      - standard
+      x-codegen-request-body-name: request
+  /api/v1/standard/top/balance:
+    get:
+      description: Возвращает список пользователей с наибольшим балансом
+      parameters:
+      - description: Лимит записей
+        in: query
+        name: limit
+        schema:
+          default: 10
+          type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.standardAPIResponse"
+          description: OK
+      summary: Топ по балансу
+      tags:
+      - standard
+  /api/v1/standard/top/messages:
+    get:
+      description: Возвращает список пользователей по количеству сообщений
+      parameters:
+      - description: Лимит записей
+        in: query
+        name: limit
+        schema:
+          default: 10
+          type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.standardAPIResponse"
+          description: OK
+      summary: Топ по сообщениям
+      tags:
+      - standard
+  /api/v1/standard/vip:
+    post:
+      description: "Активирует VIP-статус для пользователя или сообщает, что он уж\
+        е активен"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/backend_routes_handlers.vipRequest"
+        description: ID пользователя
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.standardAPIResponse"
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/backend_routes_handlers.standardAPIResponse"
+          description: Bad Request
+      summary: Выдача или проверка VIP-статуса
+      tags:
+      - standard
+      x-codegen-request-body-name: request
+components:
+  schemas:
+    backend_routes_handlers.bonusRequest:
+      properties:
+        first_name:
+          example: Egor
+          type: string
+        user_id:
+          example: 123456789
+          type: integer
+        username:
+          example: egorka
+          type: string
+      type: object
+    backend_routes_handlers.clanAPIResponse:
+      example:
+        code: code
+        data: {}
+        error: error
+        ok: true
+      properties:
+        code:
+          type: string
+        data:
+          type: object
+        error:
+          type: string
+        ok:
+          example: true
+          type: boolean
+      type: object
+    backend_routes_handlers.clanRequest:
+      properties:
+        chat_type:
+          example: private
+          type: string
+        code:
+          example: INVITE123
+          type: string
+        duration:
+          example: 12h
+          type: string
+        first_name:
+          example: Egor
+          type: string
+        name:
+          example: FlorenSquad
+          type: string
+        reason:
+          example: нарушение правил клана
+          type: string
+        target_id:
+          example: 987654321
+          type: integer
+        user_id:
+          example: 123456789
+          type: integer
+        username:
+          example: egorka
+          type: string
+      type: object
+    backend_routes_handlers.moderAPIResponse:
+      example:
+        code: code
+        data: {}
+        error: error
+        ok: true
+      properties:
+        code:
+          type: string
+        data:
+          type: object
+        error:
+          type: string
+        ok:
+          example: true
+          type: boolean
+      type: object
+    backend_routes_handlers.prepareMuteRequest:
+      properties:
+        duration_str:
+          example: 1h
+          type: string
+        reason:
+          example: флуд
+          type: string
+        reply_user_id:
+          example: 123456789
+          type: integer
+        username_arg:
+          example: '@egorka'
+          type: string
+      type: object
+    backend_routes_handlers.profileInitRequest:
+      properties:
+        first_name:
+          example: Egor
+          type: string
+        user_id:
+          example: 123456789
+          type: integer
+        username:
+          example: egorka
+          type: string
+      type: object
+    backend_routes_handlers.promoAPIResponse:
+      example:
+        code: code
+        data: {}
+        error: error
+        ok: true
+      properties:
+        code:
+          type: string
+        data:
+          type: object
+        error:
+          type: string
+        ok:
+          example: true
+          type: boolean
+      type: object
+    backend_routes_handlers.promoRequest:
+      properties:
+        amount:
+          example: 500.0
+          type: number
+        amount_int:
+          example: 500
+          type: integer
+        chat_id:
+          example: -1001234567890
+          type: integer
+        code:
+          example: FLOREN2026
+          type: string
+        duration:
+          example: 24h
+          type: string
+        first_name:
+          example: Egor
+          type: string
+        user_id:
+          example: 123456789
+          type: integer
+        username:
+          example: egorka
+          type: string
+      type: object
+    backend_routes_handlers.promoStatItem:
+      example:
+        code: FLOREN2026
+        created_at: 24.11.2026
+        updated_at: "-"
+        users: 15
+      properties:
+        code:
+          example: FLOREN2026
+          type: string
+        created_at:
+          example: 24.11.2026
+          type: string
+        updated_at:
+          example: "-"
+          type: string
+        users:
+          example: 15
+          type: integer
+      type: object
+    backend_routes_handlers.resolveTargetRequest:
+      properties:
+        reason:
+          example: спам
+          type: string
+        reply_user_id:
+          example: 123456789
+          type: integer
+        username_arg:
+          example: '@egorka'
+          type: string
+      type: object
+    backend_routes_handlers.standardAPIResponse:
+      example:
+        code: code
+        data:
+          bonus_amount: 100
+          chat_title: chat_title
+          is_admin: false
+          is_creator: false
+          is_creator_in_chat: true
+          is_owner_or_creator: false
+          is_vip: true
+          new_balance: 500.0
+          profile:
+            balance: 0.8008281904610115
+            clan_id: 6
+            created_at: created_at
+            euro: 1.4658129805029452
+            first_name: first_name
+            floren_coin: 5.962133916683182
+            id: 5
+            last_bonus_at: last_bonus_at
+            losses: 2
+            message_count: 7
+            negative_reputation: 9
+            positive_reputation: 3
+            promocode: promocode
+            status: 2
+            updated_at: updated_at
+            username: username
+            vip: 4
+            vip_active_at: vip_active_at
+            wins: 7
+          remaining_hours: 12.0
+          role_display: role_display
+          role_name: Гость
+          role_short: moderator
+          users:
+          - balance: 0.8008281904610115
+            clan_id: 6
+            created_at: created_at
+            euro: 1.4658129805029452
+            first_name: first_name
+            floren_coin: 5.962133916683182
+            id: 5
+            last_bonus_at: last_bonus_at
+            losses: 2
+            message_count: 7
+            negative_reputation: 9
+            positive_reputation: 3
+            promocode: promocode
+            status: 2
+            updated_at: updated_at
+            username: username
+            vip: 4
+            vip_active_at: vip_active_at
+            wins: 7
+          - balance: 0.8008281904610115
+            clan_id: 6
+            created_at: created_at
+            euro: 1.4658129805029452
+            first_name: first_name
+            floren_coin: 5.962133916683182
+            id: 5
+            last_bonus_at: last_bonus_at
+            losses: 2
+            message_count: 7
+            negative_reputation: 9
+            positive_reputation: 3
+            promocode: promocode
+            status: 2
+            updated_at: updated_at
+            username: username
+            vip: 4
+            vip_active_at: vip_active_at
+            wins: 7
+        error: error
+        ok: true
+      properties:
+        code:
+          type: string
+        data:
+          $ref: "#/components/schemas/backend_routes_handlers.standardDataPayload"
+        error:
+          type: string
+        ok:
+          example: true
+          type: boolean
+      type: object
+    backend_routes_handlers.standardDataPayload:
+      example:
+        bonus_amount: 100
+        chat_title: chat_title
+        is_admin: false
+        is_creator: false
+        is_creator_in_chat: true
+        is_owner_or_creator: false
+        is_vip: true
+        new_balance: 500.0
+        profile:
+          balance: 0.8008281904610115
+          clan_id: 6
+          created_at: created_at
+          euro: 1.4658129805029452
+          first_name: first_name
+          floren_coin: 5.962133916683182
+          id: 5
+          last_bonus_at: last_bonus_at
+          losses: 2
+          message_count: 7
+          negative_reputation: 9
+          positive_reputation: 3
+          promocode: promocode
+          status: 2
+          updated_at: updated_at
+          username: username
+          vip: 4
+          vip_active_at: vip_active_at
+          wins: 7
+        remaining_hours: 12.0
+        role_display: role_display
+        role_name: Гость
+        role_short: moderator
+        users:
+        - balance: 0.8008281904610115
+          clan_id: 6
+          created_at: created_at
+          euro: 1.4658129805029452
+          first_name: first_name
+          floren_coin: 5.962133916683182
+          id: 5
+          last_bonus_at: last_bonus_at
+          losses: 2
+          message_count: 7
+          negative_reputation: 9
+          positive_reputation: 3
+          promocode: promocode
+          status: 2
+          updated_at: updated_at
+          username: username
+          vip: 4
+          vip_active_at: vip_active_at
+          wins: 7
+        - balance: 0.8008281904610115
+          clan_id: 6
+          created_at: created_at
+          euro: 1.4658129805029452
+          first_name: first_name
+          floren_coin: 5.962133916683182
+          id: 5
+          last_bonus_at: last_bonus_at
+          losses: 2
+          message_count: 7
+          negative_reputation: 9
+          positive_reputation: 3
+          promocode: promocode
+          status: 2
+          updated_at: updated_at
+          username: username
+          vip: 4
+          vip_active_at: vip_active_at
+          wins: 7
+      properties:
+        bonus_amount:
+          example: 100
+          type: integer
+        chat_title:
+          type: string
+        is_admin:
+          example: false
+          type: boolean
+        is_creator:
+          example: false
+          type: boolean
+        is_creator_in_chat:
+          type: boolean
+        is_owner_or_creator:
+          example: false
+          type: boolean
+        is_vip:
+          example: true
+          type: boolean
+        new_balance:
+          example: 500.0
+          type: number
+        profile:
+          $ref: "#/components/schemas/florenbot_backend_engine_structs.User"
+        remaining_hours:
+          example: 12.0
+          type: number
+        role_display:
+          type: string
+        role_name:
+          example: Гость
+          type: string
+        role_short:
+          example: moderator
+          type: string
+        users:
+          items:
+            $ref: "#/components/schemas/florenbot_backend_engine_structs.User"
+          type: array
+      type: object
+    backend_routes_handlers.startGroupRequest:
+      properties:
+        chat_id:
+          example: -1001234567890
+          type: integer
+        chat_title:
+          example: Test Chat
+          type: string
+        first_name:
+          example: Egor
+          type: string
+        user_id:
+          example: 123456789
+          type: integer
+        username:
+          example: egorka
+          type: string
+      type: object
+    backend_routes_handlers.vipRequest:
+      properties:
+        user_id:
+          example: 123456789
+          type: integer
+      type: object
+    florenbot_backend_engine_structs.User:
+      example:
+        balance: 0.8008281904610115
+        clan_id: 6
+        created_at: created_at
+        euro: 1.4658129805029452
+        first_name: first_name
+        floren_coin: 5.962133916683182
+        id: 5
+        last_bonus_at: last_bonus_at
+        losses: 2
+        message_count: 7
+        negative_reputation: 9
+        positive_reputation: 3
+        promocode: promocode
+        status: 2
+        updated_at: updated_at
+        username: username
+        vip: 4
+        vip_active_at: vip_active_at
+        wins: 7
+      properties:
+        balance:
+          description: Финансовые поля (float64 для простых расчетов)
+          type: number
+        clan_id:
+          type: integer
+        created_at:
+          type: string
+        euro:
+          type: number
+        first_name:
+          type: string
+        floren_coin:
+          type: number
+        id:
+          description: ID типа uint64 соответствует формату Telegram ID
+          type: integer
+        last_bonus_at:
+          type: string
+        losses:
+          type: integer
+        message_count:
+          type: integer
+        negative_reputation:
+          type: integer
+        positive_reputation:
+          type: integer
+        promocode:
+          type: string
+        status:
+          type: integer
+        updated_at:
+          type: string
+        username:
+          type: string
+        vip:
+          type: integer
+        vip_active_at:
+          description: Автоматические поля времени
+          type: string
+        wins:
+          type: integer
+      type: object
+    _api_v1_promos_stats_get_200_response:
+      allOf:
+      - $ref: "#/components/schemas/backend_routes_handlers.promoAPIResponse"
+      - properties:
+          data:
+            additionalProperties:
+              items:
+                $ref: "#/components/schemas/backend_routes_handlers.promoStatItem"
+              type: array
+            type: object
+        type: object
+      example:
+        code: code
+        data:
+          key:
+          - code: FLOREN2026
+            created_at: 24.11.2026
+            updated_at: "-"
+            users: 15
+          - code: FLOREN2026
+            created_at: 24.11.2026
+            updated_at: "-"
+            users: 15
+        error: error
+        ok: true
+x-original-swagger-version: "2.0"
